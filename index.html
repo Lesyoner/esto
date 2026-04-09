@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi mundo 💖</title>
+    <style>
+        /* Estilos Generales */
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffafbd;
+            background-image: linear-gradient(45deg, #ffafbd 0%, #ffc3a0 100%);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .contenedor {
+            padding: 20px;
+            z-index: 20;
+        }
+
+        .oculto { display: none !important; }
+
+        h1 { 
+            color: white; 
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            font-size: 2rem;
+        }
+
+        /* Botones */
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 10px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        #si { background-color: #ff4b2b; color: white; }
+        #no { 
+            background-color: #f0f0f0; 
+            color: #333; 
+            position: absolute; /* Importante para que pueda huir */
+            transition: 0.1s;
+        }
+
+        /* Efecto Mi Mundo (Espacio) */
+        #universo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle, #200122, #000000);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .palabra {
+            position: absolute;
+            color: white;
+            font-weight: bold;
+            opacity: 0.6;
+            animation: flotar 6s infinite ease-in-out;
+            white-space: nowrap;
+        }
+
+        .centro {
+            color: #ff4b2b;
+            font-size: 3rem;
+            text-shadow: 0 0 20px #ff4b2b, 0 0 40px #ff4b2b;
+            z-index: 100;
+            padding: 20px;
+        }
+
+        @keyframes flotar {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(10px, -20px) rotate(2deg); }
+            66% { transform: translate(-10px, 10px) rotate(-2deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="pantalla1" class="contenedor">
+        <h1>¿Quieres ser mi novi@? ✨</h1>
+        <button id="si" class="btn">SÍ ❤️</button>
+        <button id="no" class="btn">No</button>
+    </div>
+
+    <div id="pantalla2" class="oculto">
+        <div id="universo">
+            <div class="centro">💖 Tú eres mi mundo 💖</div>
+        </div>
+    </div>
+
+    <script>
+        const btnNo = document.getElementById('no');
+        const btnSi = document.getElementById('si');
+        const pantalla1 = document.getElementById('pantalla1');
+        const pantalla2 = document.getElementById('pantalla2');
+        const universo = document.getElementById('universo');
+
+        // --- 1. LÓGICA DEL BOTÓN QUE HUYE ---
+        btnNo.addEventListener('mouseover', () => {
+            // Calcula límites para que no se salga de la pantalla
+            const padding = 50;
+            const x = Math.random() * (window.innerWidth - btnNo.clientWidth - padding);
+            const y = Math.random() * (window.innerHeight - btnNo.clientHeight - padding);
+            
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+        });
+
+        // --- 2. LÓGICA DEL BOTÓN SÍ ---
+        btnSi.addEventListener('click', () => {
+            pantalla1.classList.add('oculto');
+            pantalla2.classList.remove('oculto');
+            generarPalabras();
+
+            // NOTIFICACIÓN: Abre WhatsApp automáticamente
+            setTimeout(() => {
+                const telefono = "+584125431044"; // Ejemplo: 5212223334444
+                const mensaje = "¡SÍ QUIERO!.";
+                const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+                window.open(url, '_blank');
+            }, 3000); // Se abre 3 segundos después de ver la animación
+        });
+
+        // --- 3. GENERACIÓN DEL "MUNDO" ---
+        const listaPalabras = [
+            "Mi amor", "Mi sol", "Mi vida", "Mi razón", 
+            "Siempre tú", "Eres todo", "Te amo", "Mi cielo", 
+            "Mi estrella", "Universo", "Alegría", "Mi sueño",
+            "Mi reina", "Contigo", "Para siempre", "Hermosa"
+        ];
+
+        function generarPalabras() {
+            // Crea 60 palabras flotantes
+            for (let i = 0; i < 60; i++) {
+                const p = document.createElement('div');
+                p.className = 'palabra';
+                p.innerText = listaPalabras[Math.floor(Math.random() * listaPalabras.length)];
+                
+                // Posición aleatoria en toda la pantalla
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.top = Math.random() * 100 + 'vh';
+                
+                // Personalización aleatoria
+                p.style.fontSize = (Math.random() * 1.5 + 0.7) + 'rem';
+                p.style.animationDelay = Math.random() * 5 + 's';
+                p.style.opacity = Math.random() * 0.5 + 0.3;
+                
+                universo.appendChild(p);
+            }
+        }
+    </script>
+</body>
+</html>
